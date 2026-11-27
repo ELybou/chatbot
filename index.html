@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gontrand Chat-rlatan — philosophe du dimanche</title>
+<meta name="description" content="Un chatbot qui ne répond pas aux questions : il les sublime, les détourne, ou les oublie. Délicieusement inutile, passionnément vivant." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231a1622'/%3E%3Cpath d='M28 42 L24 20 L42 32 Z' fill='%23e2d3bb'/%3E%3Cpath d='M72 42 L76 20 L58 32 Z' fill='%23e2d3bb'/%3E%3Cellipse cx='50' cy='54' rx='26' ry='24' fill='%23e2d3bb'/%3E%3Ccircle cx='41' cy='52' r='3.5' fill='%232b2233'/%3E%3Ccircle cx='59' cy='52' r='3.5' fill='%232b2233'/%3E%3Cpath d='M46 62 h8' stroke='%238b7355' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===================== décor ===================== -->
+<div class="decor" aria-hidden="true">
+  <div class="orb orb--gold"></div>
+  <div class="orb orb--plum"></div>
+  <div class="orb orb--rose"></div>
+  <div class="grain"></div>
+  <span class="float-quote q1">«</span>
+  <span class="float-quote q2">»</span>
+  <span class="float-quote q3">✧</span>
+</div>
+
+<main class="stage">
+
+  <!-- ===================== colonne identité ===================== -->
+  <section class="identity">
+
+    <p class="eyebrow">Nuit de l'info · Défi « Chat-rlatan »</p>
+
+    <div class="portrait">
+      <div class="portrait__halo"></div>
+      <svg class="avatar" viewBox="0 0 220 240" role="img" aria-label="Portrait de Gontrand : un chat à béret, monocle et moustache">
+        <defs>
+          <radialGradient id="fur" cx="46%" cy="34%" r="72%">
+            <stop offset="0%" stop-color="#fbf4e7" />
+            <stop offset="58%" stop-color="#e4d5bd" />
+            <stop offset="100%" stop-color="#bda885" />
+          </radialGradient>
+          <linearGradient id="beret" x1="0" y1="0" x2="0.3" y2="1">
+            <stop offset="0%" stop-color="#6b3646" />
+            <stop offset="100%" stop-color="#341a24" />
+          </linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7e0ac" />
+            <stop offset="48%" stop-color="#dcb367" />
+            <stop offset="100%" stop-color="#9a7130" />
+          </linearGradient>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e3c07a" stop-opacity="0.45" />
+            <stop offset="70%" stop-color="#e3c07a" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#e3c07a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="110" cy="118" rx="104" ry="112" fill="url(#halo)" />
+
+        <!-- oreilles -->
+        <path d="M58 92 L47 28 L105 61 Z" fill="url(#fur)" stroke="#b19976" stroke-width="2" stroke-linejoin="round" />
+        <path d="M162 92 L173 28 L115 61 Z" fill="url(#fur)" stroke="#b19976" stroke-width="2" stroke-linejoin="round" />
+        <path d="M64 82 L57 43 L95 63 Z" fill="#e0a3a9" opacity="0.6" />
+        <path d="M156 82 L163 43 L125 63 Z" fill="#e0a3a9" opacity="0.6" />
+
+        <!-- tête -->
+        <ellipse cx="110" cy="122" rx="71" ry="63" fill="url(#fur)" stroke="#b19976" stroke-width="2" />
+
+        <!-- béret -->
+        <g transform="rotate(-7 110 60)">
+          <ellipse cx="110" cy="60" rx="66" ry="20" fill="url(#beret)" />
+          <path d="M44 60 Q110 84 176 60" fill="url(#beret)" />
+          <ellipse cx="110" cy="58" rx="66" ry="19" fill="none" stroke="#8d4f61" stroke-width="1.2" opacity="0.5" />
+          <circle cx="110" cy="35" r="4.6" fill="#2d1620" />
+        </g>
+
+        <!-- yeux -->
+        <g class="eyes">
+          <ellipse cx="82" cy="114" rx="7.2" ry="8.6" fill="#251d31" />
+          <ellipse cx="138" cy="114" rx="7.2" ry="8.6" fill="#251d31" />
+          <circle cx="79.6" cy="111" r="2.4" fill="#fffdf7" opacity="0.95" />
+          <circle cx="135.6" cy="111" r="2.4" fill="#fffdf7" opacity="0.95" />
+          <circle cx="85" cy="118" r="1.2" fill="#fffdf7" opacity="0.5" />
+          <circle cx="141" cy="118" r="1.2" fill="#fffdf7" opacity="0.5" />
+        </g>
+
+        <!-- monocle -->
+        <circle class="monocle" cx="138" cy="114" r="21" fill="#fff" fill-opacity="0.05" stroke="url(#gold)" stroke-width="3.6" />
+        <path d="M159 114 C172 118 179 132 173 148" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.85" />
+        <path class="glint" d="M125 99 A16 16 0 0 1 141 95" fill="none" stroke="#fff8e6" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+
+        <!-- nez & bouche -->
+        <path d="M103 136 L117 136 L110 146 Z" fill="#d98b93" />
+        <path d="M110 146 q-9 11 -19 4" fill="none" stroke="#8a7256" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M110 146 q9 11 19 4" fill="none" stroke="#8a7256" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- moustache -->
+        <g class="mustache">
+          <path d="M100 140 C85 147 66 142 55 125 C72 142 89 144 100 137 Z" fill="#5e4a37" />
+          <path d="M120 140 C135 147 154 142 165 125 C148 142 131 144 120 137 Z" fill="#5e4a37" />
+          <circle cx="55" cy="125" r="4.6" fill="#5e4a37" />
+          <circle cx="165" cy="125" r="4.6" fill="#5e4a37" />
+        </g>
+
+        <!-- barbichette -->
+        <path d="M100 176 L120 176 L110 201 Z" fill="#f6ecd9" opacity="0.92" />
+
+        <!-- nœud papillon -->
+        <g class="bowtie">
+          <path d="M110 208 L86 197 L86 219 Z" fill="url(#gold)" />
+          <path d="M110 208 L134 197 L134 219 Z" fill="url(#gold)" />
+          <ellipse cx="110" cy="208" rx="6.5" ry="7.5" fill="#9a7130" />
+        </g>
+
+        <!-- éclat -->
+        <path class="sparkle" d="M170 78 l2.2 6.4 6.4 2.2 -6.4 2.2 -2.2 6.4 -2.2 -6.4 -6.4 -2.2 6.4 -2.2 z" fill="#f7e0ac" />
+      </svg>
+    </div>
+
+    <h1 class="name">Gontrand <span>Chat-rlatan</span></h1>
+    <p class="title">Philosophe du dimanche · Docteur ès belles paroles</p>
+    <p class="tagline">« Je ne réponds pas aux questions : je les transcende. »</p>
+
+    <div class="stats" aria-live="polite">
+      <div class="stat">
+        <span class="stat__v" id="stat-esquives">0</span>
+        <span class="stat__k">esquives</span>
+      </div>
+      <div class="stat">
+        <span class="stat__v" id="stat-digressions">0</span>
+        <span class="stat__k">digressions</span>
+      </div>
+      <div class="stat">
+        <span class="stat__v" id="stat-citations">0</span>
+        <span class="stat__k">citations douteuses</span>
+      </div>
+      <div class="stat stat--wide">
+        <div class="stat__row">
+          <span class="stat__k">Pertinence de la conversation</span>
+          <span class="stat__v stat__v--sm" id="stat-pertinence">100 %</span>
+        </div>
+        <div class="bar"><i id="pertinence-bar" style="width:100%"></i></div>
+      </div>
+    </div>
+
+    <ul class="charte">
+      <li><span>0 %</span> de réponses utiles</li>
+      <li><span>100 %</span> de mauvaise foi assumée</li>
+      <li><span>∞</span> de moustache</li>
+    </ul>
+
+    <p class="credit">
+      Aucune intelligence artificielle n'a été blessée dans ce projet :
+      tout est fait main, en JavaScript, avec des règles et de l'aplomb.
+    </p>
+
+    <figure class="vox">
+      <blockquote>
+        « J'ai demandé l'heure. Il m'a expliqué que le temps est une fiction
+        administrative. J'étais en retard, mais avec des références. »
+      </blockquote>
+      <figcaption>— Un usager, légèrement désorienté</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== colonne conversation ===================== -->
+  <section class="panel" aria-label="Conversation avec Gontrand">
+
+    <header class="panel__top">
+      <div class="status">
+        <span class="dot"></span>
+        <span>en ligne depuis 1998 · ne répondra pas</span>
+      </div>
+      <div class="panel__actions">
+        <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true" title="Couper les bruitages">
+          <span class="sr">Son</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-reset" type="button" title="Nouvelle conversation">
+          <span class="sr">Recommencer</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Messages"></div>
+
+    <div class="chips" id="chips" aria-label="Questions suggérées"></div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <label class="sr" for="input">Votre question</label>
+      <input id="input" name="message" type="text" placeholder="Posez votre question… (il ne répondra pas)" maxlength="500" />
+      <button class="send" type="submit" aria-label="Envoyer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l18-7-7 18-2.6-7.4L3 12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+
+    <p class="hint">Astuce : demandez-lui une chose précise. Plus la question est utile, plus la réponse est belle.</p>
+  </section>
+
+</main>
+
+<script src="brain.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
